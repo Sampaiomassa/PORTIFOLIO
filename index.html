@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitor Massareto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site, confident and calm, one person's work
+   IDEA   a living constellation: every product is a star wired to the same maker, the way JARVIS plugs into PayKeep
+   PICTURE the hero is an animated network of the nine projects, real integrations drawn in coral, click a star to jump to it
+   COLOUR graphite-green night ground, warm bone ink, Sydney-sunset coral accent, sand support
+   TYPE   Space Grotesk for display, Inter for text
+   LAYOUT laptop: title in the lower-left quiet corner, network across the rest; phone: network band, then title and actions */
+:root{color-scheme:dark;--bg:#0e110f;--s1:#151916;--s2:#1b201c;--ink:#ece8e1;--mut:#a39d92;--dim:#6f6a62;--line:rgba(236,232,225,.11);--line2:rgba(236,232,225,.2);--acc:#ff6b4a;--sand:#d9c6a5;--disp:"Space Grotesk",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0 0 14px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-family:var(--disp);font-weight:700;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(255,107,74,.18)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut);font-size:15px;padding:10px 12px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--s1)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;flex:none}
+.lang button{all:unset;cursor:pointer;font:600 13px/1 Inter,sans-serif;padding:9px 12px;border-radius:999px;color:var(--mut);min-width:44px;text-align:center}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);overflow:hidden}
+.hero .fig{position:relative;min-height:340px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:default}
+.htxt{padding:8px max(5vw,16px) 48px;padding-left:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw));max-width:calc(640px + max(0px,(100vw - 1240px)/2))}
+.hello{color:var(--sand);font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.hello b{width:8px;height:8px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.16)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:600}
+.role{font-family:var(--disp);font-size:clamp(20px,2.2vw,26px);color:var(--acc);margin:14px 0 16px;font-weight:500}
+.lead{color:#cfc9bf;font-size:17px;max-width:56ch}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line2)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1a0c07}
+.btn:hover{border-color:var(--ink)}
+.btn.p:hover{background:#ff8466}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--mut);font-size:14px}
+.facts strong{color:var(--ink);font-family:var(--disp);font-size:22px;margin-right:6px}
+.hint{position:absolute;right:max(5vw,16px,calc((100vw - 1240px)/2 + 5vw));bottom:18px;color:var(--dim);font-size:13px;pointer-events:none}
+@media(min-width:1100px){
+.hero{min-height:min(100svh - 64px,860px);display:flex;align-items:flex-end}
+.hero .fig{position:absolute;inset:0;min-height:0}
+.htxt{position:relative;z-index:2;padding-bottom:64px;pointer-events:none}
+.htxt a,.htxt button{pointer-events:auto}
+}
+@media(max-width:1099px){.hint{display:none}.hero .fig{min-height:400px}}
+/* sections */
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 56px;align-items:end;margin-bottom:44px}
+.sh h2{font-size:clamp(34px,4.4vw,52px);font-weight:600}
+.sh p{color:var(--mut);margin:0;max-width:60ch}
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2)}
+.card.lit{border-color:var(--acc)}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--s2);color:var(--mut);white-space:nowrap}
+.tag.k{color:var(--sand)}
+.tag.pub{color:#8fdcae}
+.yr{margin-left:auto;font-family:var(--disp);color:var(--dim);font-size:15px}
+.card h3{font-size:28px;font-weight:600}
+.card .one{color:var(--sand);font-size:17px;margin:0}
+.card ul{margin:0;padding-left:18px;color:#cfc9bf}
+.card li{margin-bottom:7px}
+.card li::marker{color:var(--acc)}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.stack span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.acts a{color:var(--ink);font-weight:600;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.acts a:hover{color:var(--acc)}
+.acts em{color:var(--dim);font-style:normal}
+.uni{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:linear-gradient(135deg,#1a1712,#121512);border-color:rgba(217,198,165,.25)}
+.uni .art{position:relative;min-height:260px;border-radius:12px;background:#0b0d0b;border:1px solid var(--line);overflow:hidden}
+.uni .art svg{position:absolute;inset:0;width:100%;height:100%}
+.uni .body{display:flex;flex-direction:column;gap:14px}
+/* about */
+.about{background:var(--s1);border-block:1px solid var(--line)}
+.ab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}
+.ab .txt p{font-size:17px;color:#d6d0c6}
+.ab .txt p:first-child{font-family:var(--disp);font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--ink)}
+.how{display:grid;gap:12px;align-content:start}
+.how div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.how h3{font-size:19px;margin-bottom:6px;font-weight:600}
+.how p{margin:0;color:var(--mut);font-size:15px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:1px solid var(--line2);margin-left:8px}
+.tl li{position:relative;padding:0 0 30px 34px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 28px}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--mut)}
+.tl li.now::before{background:var(--acc);border-color:var(--acc)}
+.tl .d{font-family:var(--disp);color:var(--sand);white-space:nowrap}
+.tl h3{font-size:20px;font-weight:600;margin-bottom:4px}
+.tl p{margin:0;color:var(--mut)}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.sk div{border-top:2px solid var(--ink);padding-top:16px}
+.sk div:first-child{border-color:var(--acc)}
+.sk h3{font-size:20px;margin-bottom:12px;font-weight:600}
+.sk ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sk li{font-size:14px;background:var(--s1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:#d6d0c6}
+.certs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.cert{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.cert h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.cert p{margin:0;color:var(--mut);font-size:15px}
+/* contact */
+.contact{background:var(--acc);color:#1a0c07}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,72px);font-weight:600}
+.contact p{font-size:18px;margin:18px 0 0;max-width:46ch}
+.cl{display:grid;gap:10px}
+.cl a,.cl button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1a0c07;color:#f6e9e2;border-radius:14px;padding:16px 20px;font-weight:600;min-height:44px}
+.cl a span,.cl button span{color:#c9a99b;font-weight:400;font-size:14px;overflow-wrap:anywhere;text-align:right}
+.cl a:hover,.cl button:hover{background:#2a140c}
+.cl a:focus-visible,.cl button:focus-visible{outline:2px solid #1a0c07;outline-offset:3px}
+footer{padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:899px){.sh,.ab,.uni,.contact .wrap{grid-template-columns:minmax(0,1fr)}.ab{gap:32px}.sk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.links{display:none}.lang{margin-left:auto}.grid,.certs{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.card{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Vitor Massareto</a>
+    <nav class="links" aria-label="Seções">
+      <a href="#projetos" data-i="nProj">Projetos</a>
+      <a href="#sobre" data-i="nAbout">Sobre</a>
+      <a href="#trajetoria" data-i="nPath">Trajetória</a>
+      <a href="#contato" data-i="nCont">Contato</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-pt" data-l="pt" aria-pressed="true" title="Português (Brasil)">PT</button>
+      <button type="button" id="lang-en" data-l="en" aria-pressed="false" title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="fig"><canvas id="net" aria-label="Mapa dos projetos"></canvas></div>
+  <div class="htxt">
+    <div class="hello"><b></b><span data-i="avail">São Paulo, Brasil · aberto a oportunidades</span></div>
+    <h1>Vitor Sampaio Massareto</h1>
+    <div class="role" data-i="role">Desenvolvedor de produtos de IA</div>
+    <p class="lead" data-i="lead">Transformo problemas reais em produtos que funcionam: escritórios contábeis, agências de futebol, lavanderias, personal trainers. Penso como gestor de produto, construo com IA e levo do rascunho até o ar.</p>
+    <div class="ctas">
+      <a class="btn p" href="#projetos" data-i="cta1">Ver projetos</a>
+      <a class="btn" href="#contato" data-i="cta2">Falar comigo</a>
+    </div>
+    <div class="facts" id="facts"></div>
+  </div>
+  <div class="hint" data-i="hint">Passe o mouse nas estrelas · clique para abrir o projeto</div>
+</section>
+
+<section class="band" id="projetos">
+  <div class="wrap">
+    <div class="sh">
+      <h2 data-i="pTitle">Produtos que eu construí</h2>
+      <p data-i="pSub">Do conceito ao deploy. A maioria nasceu de um problema que eu vi de perto, no trabalho ou com pessoas próximas. Repositórios privados podem ser demonstrados em uma conversa.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <div class="sh"><h2 data-i="aTitle">Sobre mim</h2><p></p></div>
+    <div class="ab">
+      <div class="txt">
+        <p data-i="a1">Comecei longe da programação, e é isso que define o jeito como eu construo.</p>
+        <p data-i="a2">Morei quatro anos em Sydney, na Austrália. Trabalhei com logística e atendimento e estudei gestão, saindo de lá com diplomas em Liderança e Gestão e em Gestão de Projetos, além de inglês fluente na conversa.</p>
+        <p data-i="a3">De volta a São Paulo, entrei na rotina de um escritório contábil: guias de imposto, abertura de MEI, cobranças, planilhas. Foi ali que eu vi quanto trabalho manual poderia virar software.</p>
+        <p data-i="a4">Desde 2025 construo produtos próprios com IA atuando como product manager técnico: defino o problema, desenho a arquitetura, desenvolvo junto com a IA, testo e publico. Em paralelo curso Análise e Desenvolvimento de Sistemas na FIAM-FAAM.</p>
+        <p data-i="a5">Fora do trabalho, construo Aurynth, um universo de fantasia filosófica que organizo como uma rede de conhecimento. Ficção científica, HUDs e interfaces cinematográficas aparecem em quase tudo o que eu faço.</p>
+      </div>
+      <div class="how">
+        <div><h3 data-i="h1t">Problema antes da tecnologia</h3><p data-i="h1p">Cada produto começa na dor de alguém que eu conheço: o escritório afogado em boletos, o treinador que controla alunos no WhatsApp.</p></div>
+        <div><h3 data-i="h2t">Sem prender o cliente a um fornecedor</h3><p data-i="h2p">O cliente usa a própria chave de IA, ou o produto roda 100% local. Se um provedor cair ou mudar o preço, o produto continua de pé.</p></div>
+        <div><h3 data-i="h3t">Entrega de ponta a ponta</h3><p data-i="h3p">Banco de dados, API, interface, testes, deploy, manual do usuário e pacote de demonstração. O produto sai pronto para ser vendido.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trajetoria">
+  <div class="wrap">
+    <div class="sh"><h2 data-i="tTitle">Trajetória</h2><p data-i="tSub">De Sydney a São Paulo, da logística ao software.</p></div>
+    <ol class="tl" id="tl"></ol>
+    <div class="sk" id="sk"></div>
+    <div class="certs" id="certs"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <div>
+      <h2 data-i="cTitle">Vamos construir algo?</h2>
+      <p data-i="cSub">Estou aberto a vagas em produto e desenvolvimento com IA, e a projetos freelance. Respondo rápido.</p>
+    </div>
+    <div class="cl">
+      <button type="button" id="copy-mail"><b data-i="mail">E-mail</b><span id="mailv">vsampaiomassareto1@gmail.com</span></button>
+      <a href="https://www.linkedin.com/in/vitormassareto" target="_blank" rel="noopener"><b>LinkedIn</b><span>linkedin.com/in/vitormassareto</span></a>
+      <a href="https://github.com/Sampaiomassa" target="_blank" rel="noopener"><b>GitHub</b><span>github.com/Sampaiomassa</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Vitor Sampaio Massareto</span><span data-i="foot">Feito em São Paulo, com café e IA.</span></div></footer>
+
+<script>
+{
+const T={
+pt:{nProj:"Projetos",nAbout:"Sobre",nPath:"Trajetória",nCont:"Contato",avail:"São Paulo, Brasil · aberto a oportunidades",role:"Desenvolvedor de produtos de IA",lead:"Transformo problemas reais em produtos que funcionam: escritórios contábeis, agências de futebol, lavanderias, personal trainers. Penso como gestor de produto, construo com IA e levo do rascunho até o ar.",cta1:"Ver projetos",cta2:"Falar comigo",hint:"Passe o mouse nas estrelas · clique para abrir o projeto",pTitle:"Produtos que eu construí",pSub:"Do conceito ao deploy. A maioria nasceu de um problema que eu vi de perto, no trabalho ou com pessoas próximas. Repositórios privados podem ser demonstrados em uma conversa.",aTitle:"Sobre mim",a1:"Comecei longe da programação, e é isso que define o jeito como eu construo.",a2:"Morei quatro anos em Sydney, na Austrália. Trabalhei com logística e atendimento e estudei gestão, saindo de lá com diplomas em Liderança e Gestão e em Gestão de Projetos, além de inglês fluente na conversa.",a3:"De volta a São Paulo, entrei na rotina de um escritório contábil: guias de imposto, abertura de MEI, cobranças, planilhas. Foi ali que eu vi quanto trabalho manual poderia virar software.",a4:"Desde 2025 construo produtos próprios com IA atuando como product manager técnico: defino o problema, desenho a arquitetura, desenvolvo junto com a IA, testo e publico. Em paralelo curso Análise e Desenvolvimento de Sistemas na FIAM-FAAM.",a5:"Fora do trabalho, construo Aurynth, um universo de fantasia filosófica que organizo como uma rede de conhecimento. Ficção científica, HUDs e interfaces cinematográficas aparecem em quase tudo o que eu faço.",h1t:"Problema antes da tecnologia",h1p:"Cada produto começa na dor de alguém que eu conheço: o escritório afogado em boletos, o treinador que controla alunos no WhatsApp.",h2t:"Sem prender o cliente a um fornecedor",h2p:"O cliente usa a própria chave de IA, ou o produto roda 100% local. Se um provedor cair ou mudar o preço, o produto continua de pé.",h3t:"Entrega de ponta a ponta",h3p:"Banco de dados, API, interface, testes, deploy, manual do usuário e pacote de demonstração. O produto sai pronto para ser vendido.",tTitle:"Trajetória",tSub:"De Sydney a São Paulo, da logística ao software.",cTitle:"Vamos construir algo?",cSub:"Estou aberto a vagas em produto e desenvolvimento com IA, e a projetos freelance. Respondo rápido.",mail:"E-mail",copied:"Copiado!",foot:"Feito em São Paulo, com café e IA.",
+fProd:"produtos construídos",fAus:"anos na Austrália",fLang:"idiomas",priv:"Código privado",privN:"demonstração sob pedido",pub:"Código aberto",client:"Cliente real",personal:"Projeto pessoal",code:"Ver código",live:"Ver no ar",net:"Mapa dos projetos",me:"Vitor",skT:["Produto & IA","Tecnologias","Negócio"],langs:"Idiomas"},
+en:{nProj:"Projects",nAbout:"About",nPath:"Journey",nCont:"Contact",avail:"São Paulo, Brazil · open to opportunities",role:"AI product developer",lead:"I turn real problems into products that work: accounting firms, football agencies, laundries, personal trainers. I think like a product manager, build with AI and take things from sketch to production.",cta1:"See projects",cta2:"Get in touch",hint:"Hover the stars · click to open a project",pTitle:"Products I've built",pSub:"From concept to deploy. Most started with a problem I saw up close, at work or with people around me. Private repositories can be demoed in a call.",aTitle:"About me",a1:"I started far from programming, and that shapes the way I build.",a2:"I lived four years in Sydney, Australia. I worked in logistics and customer service and studied management, leaving with diplomas in Leadership and Management and in Project Management, plus fluent spoken English.",a3:"Back in São Paulo, I joined the daily routine of an accounting office: tax slips, small-business registrations, collections, spreadsheets. That's where I saw how much manual work could become software.",a4:"Since 2025 I've been building my own AI products as a technical product manager: I define the problem, design the architecture, develop alongside AI, test and ship. In parallel I'm studying Systems Analysis and Development at FIAM-FAAM.",a5:"Outside work I'm building Aurynth, a philosophical fantasy universe that I organise as a knowledge network. Science fiction, HUDs and cinematic interfaces show up in almost everything I make.",h1t:"Problem before technology",h1p:"Every product starts with the pain of someone I know: the office drowning in payment slips, the trainer managing clients over WhatsApp.",h2t:"No vendor lock-in",h2p:"Clients bring their own AI key, or the product runs 100% locally. If a provider goes down or changes its price, the product keeps working.",h3t:"End-to-end delivery",h3p:"Database, API, interface, tests, deploy, user manual and demo package. The product ships ready to sell.",tTitle:"Journey",tSub:"From Sydney to São Paulo, from logistics to software.",cTitle:"Let's build something?",cSub:"I'm open to roles in AI product and development, and to freelance projects. I reply fast.",mail:"Email",copied:"Copied!",foot:"Made in São Paulo, with coffee and AI.",
+fProd:"products built",fAus:"years in Australia",fLang:"languages",priv:"Private code",privN:"demo on request",pub:"Open source",client:"Real client",personal:"Personal project",code:"View code",live:"See it live",net:"Project map",me:"Vitor",skT:["Product & AI","Technologies","Business"],langs:"Languages"}};
+
+const P=[
+{id:"csr",n:"CSR Athlete Hub",y:"2026",k:"priv",
+ pt:{o:"Plataforma de scouting e gestão de atletas para agências de futebol, vendida em módulos.",b:["Cada cliente recebe a própria instância, com a sua marca, idioma e fuso; atletas, clubes e ligas de qualquer país.","Scout IA com a chave do próprio cliente (Anthropic, OpenAI ou Google): analisa atletas e sugere nomes para cada pedido.","PDF do atleta com a marca do cliente, app instalável (PWA) e pacote de demonstração offline para Windows e Mac."]},
+ en:{o:"Athlete scouting and management platform for football agencies, sold in modules.",b:["Each client gets its own instance with its brand, language and timezone; athletes, clubs and leagues from any country.","AI Scout using the client's own key (Anthropic, OpenAI or Google): analyses athletes and suggests names for each request.","Branded athlete PDF, installable app (PWA) and an offline demo package for Windows and Mac."]},
+ s:["React 19","TypeScript","Node.js","PostgreSQL","Drizzle","Zod","Docker","Render","PWA"]},
+{id:"jarvis",n:"JARVIS",y:"2025",k:"priv",
+ pt:{o:"Núcleo de IA reutilizável: um orquestrador de modelos com memória, documentos e agentes, servido por API própria.",b:["Pool de provedores gratuitos (Gemini, Groq, Cerebras, SambaNova, Mistral) com roteamento e fallback automáticos.","Autenticação em 4 modos, memória de conversas, análise de documentos em 9 formatos, busca na web e geração de imagens.","Atende a interface web própria e apps externos: hoje é o assistente de IA dentro do PayKeep."]},
+ en:{o:"Reusable AI core: a model orchestrator with memory, documents and agents, served by its own API.",b:["Pool of free providers (Gemini, Groq, Cerebras, SambaNova, Mistral) with automatic routing and fallback.","4-mode authentication, conversation memory, document analysis in 9 formats, web search and image generation.","Serves its own web UI and external apps: it is the AI assistant inside PayKeep today."]},
+ s:["TypeScript","Node.js","Express","OpenAPI","Vitest","GitHub Actions","Render","LLM APIs"]},
+{id:"contabil",n:"Assistente Contábil",y:"2026",k:"pub",gh:"https://github.com/Sampaiomassa/CONTABILITY-ASSISTANCE-",
+ pt:{o:"Software desktop que organiza a bagunça do cliente antes dela virar trabalho manual do escritório contábil.",b:["Reconhece tributos, vencimentos e valores em prints, boletos, PDFs e planilhas enviados pelo cliente.","Clientes, documentos, pendências, guias, débitos e cobranças em um só lugar, com exportações e checklists.","Funciona 100% local, sem depender de IA externa. Pensado para a transição da Reforma Tributária (IBS/CBS)."]},
+ en:{o:"Desktop software that organises the client's mess before it becomes manual work for the accounting office.",b:["Recognises taxes, due dates and amounts in screenshots, payment slips, PDFs and spreadsheets sent by clients.","Clients, documents, pending items, tax slips, debts and collections in one place, with exports and checklists.","Runs 100% locally, with no external AI dependency. Built for Brazil's 2026 tax reform transition (IBS/CBS)."]},
+ s:["JavaScript","Electron","electron-builder","jsPDF","Instalador .exe"]},
+{id:"banks",n:"Banks",y:"2026",k:"priv",
+ pt:{o:"Assistente de voz 100% local para Windows, com um HUD 3D de cinema.",b:["Reconhecimento de voz, síntese de fala e conversa rodando inteiramente no PC: nada vai para a nuvem, sem assinatura.","Interface em Electron + Three.js com WebGL e bloom de verdade, e uma versão clássica mais leve em WinForms.","Motor de voz, IA e comandos isolado num processo auxiliar, reaproveitado pelas duas interfaces."]},
+ en:{o:"100% local voice assistant for Windows, with a cinematic 3D HUD.",b:["Speech recognition, text-to-speech and conversation run entirely on the PC: nothing goes to the cloud, no subscription.","Electron + Three.js interface with real WebGL bloom, plus a lighter classic version in WinForms.","Voice, AI and command engine isolated in a helper process, shared by both interfaces."]},
+ s:["Electron","Three.js","WebGL","PowerShell","Windows"]},
+{id:"smart",n:"SmartMachine",y:"2026",k:"priv",
+ pt:{o:"Sistema de gestão para redes de lavanderias, com várias empresas na mesma plataforma.",b:["Multi-tenant: cada lavanderia é um inquilino isolado; o Super Admin enxerga todas, o gerente só a sua.","Login com sessões JWT e controle de acesso por cargo.","Painéis com gráficos, tabelas e formulários validados de ponta a ponta."]},
+ en:{o:"Management system for laundry chains, with many businesses on one platform.",b:["Multi-tenant: each laundry is an isolated tenant; the Super Admin sees all, a manager only their own.","Login with JWT sessions and role-based access control.","Dashboards with charts, tables and forms validated end to end."]},
+ s:["Next.js 16","TypeScript","Prisma 7","PostgreSQL","NextAuth v5","Tailwind","shadcn/ui","Recharts"]},
+{id:"trein",n:"Treineiros",y:"2026",k:"priv",
+ pt:{o:"SaaS para personal trainers no Brasil e fora: painel do treinador e app do aluno.",b:["Painel com alunos, treinos, financeiro e assinatura do treinador.","App do aluno mobile-first: treino do dia, evolução, check-in, financeiro e chat.","Protótipo funcional que roda sem setup local e usa Postgres em produção, com cobrança via Stripe."]},
+ en:{o:"SaaS for personal trainers in Brazil and abroad: trainer dashboard and client app.",b:["Dashboard for clients, workouts, finances and the trainer's subscription.","Mobile-first client app: today's workout, progress, check-in, payments and chat.","Working prototype that runs with zero local setup and uses Postgres in production, with Stripe billing."]},
+ s:["Next.js 15","React","TypeScript","Tailwind","PostgreSQL","Supabase","Stripe"]},
+{id:"paykeep",n:"PayKeep",y:"2025",k:"pub",gh:"https://github.com/Sampaiomassa/paykeep",live:"https://sampaiomassa.github.io/paykeep/",
+ pt:{o:"App web de finanças pessoais para controlar e quitar dívidas.",b:["Login com e-mail ou Google e dados sincronizados na nuvem entre dispositivos.","JARVIS integrado como assistente de IA dentro do app: dois produtos meus conversando entre si.","Publicado no GitHub Pages com deploy contínuo: commit, push e está no ar."]},
+ en:{o:"Personal finance web app to track and pay off debts.",b:["Sign-in with email or Google, data synced to the cloud across devices.","JARVIS built in as the in-app AI assistant: two of my products talking to each other.","Published on GitHub Pages with continuous deploy: commit, push and it's live."]},
+ s:["JavaScript","Firebase Auth","Firestore","GitHub Pages","JARVIS"]},
+{id:"pati",n:"Pati MundoPet",y:"2026",k:"client",gh:"https://github.com/PatiMundoPet/PatiMundoPet",live:"https://patimundopet.github.io/PatiMundoPet/",
+ pt:{o:"Site e sistema de agendamento para uma pet sitter de São Paulo.",b:["Formulário público de pré-solicitação para passeios e Dog Day Care, com continuação pelo WhatsApp.","Painel privado onde a dona confirma cada pedido; só então o compromisso vai para a agenda.","Backend em Google Apps Script e conteúdo editável em JSON, sem custo de servidor."]},
+ en:{o:"Website and booking system for a pet sitter in São Paulo.",b:["Public pre-booking form for dog walks and Dog Day Care, continuing over WhatsApp.","Private admin panel where the owner confirms each request; only then is it added to the calendar.","Google Apps Script backend and JSON-editable content, with zero server cost."]},
+ s:["HTML","Tailwind","JavaScript","Google Apps Script","GitHub Pages"]},
+{id:"universo",n:"UNIVERSO · Aurynth",y:"2025",k:"personal",
+ pt:{o:"Um sistema para construir um universo de fantasia: o cânone inteiro guardado como uma rede de notas ligadas.",b:["Uma nota por entidade (personagens, raças, eras, lugares, relíquias), cada uma com fonte e status canônico.","Regras de coerência registradas: o que se soma, o que foi retificado e o que ainda é contradição aberta.","Validação do grafo (zero links quebrados, zero notas órfãs), um curador de IA feito sob medida e um visualizador 3D interativo da rede."]},
+ en:{o:"A system for building a fantasy universe: the whole canon kept as a network of linked notes.",b:["One note per entity (characters, races, eras, places, relics), each with its source and canonical status.","Recorded coherence rules: what composes, what was rectified and what is still an open contradiction.","Graph validation (zero broken links, zero orphan notes), a custom AI curator and an interactive 3D viewer of the network."]},
+ s:["Obsidian","Markdown","Knowledge graph","Claude skills","Three.js"]}
+];
+const LINKS=[["jarvis","paykeep"],["jarvis","banks"],["csr","jarvis"]];
+
+const TL={pt:[
+ ["2021 – 2023","Sydney, Austrália","Separador, embalador e entregador na MilkRun. Rotas, organização e atendimento num ritmo de delivery rápido.",0],
+ ["2022","Diploma em Liderança e Gestão","Australian Pacific College (BSB50420): riscos do negócio, atendimento ao cliente, recrutamento.",0],
+ ["2023","Diploma em Gestão de Projetos","Australian Pacific College (BSB50820): escopo, cronograma, custos, qualidade, riscos e integração.",0],
+ ["2023 – hoje","Assistente de Suporte Empresarial · ContaBeauty","Guias de impostos (ISS, DAS, FGTS), abertura de MEI, análise de dívidas e obrigações fiscais mensais dos clientes.",1],
+ ["2024 – hoje","Análise e Desenvolvimento de Sistemas","Tecnólogo no Centro Universitário FIAM-FAAM.",1],
+ ["2025","Primeiros produtos de IA","JARVIS e PayKeep, construídos do zero e integrados entre si.",0],
+ ["2026","De projetos a produtos","CSR Athlete Hub, Assistente Contábil, Treineiros, SmartMachine, Banks e o site da Pati MundoPet.",1]],
+en:[
+ ["2021 – 2023","Sydney, Australia","Picker, packer and delivery driver at MilkRun. Routes, organisation and customer care at fast-delivery pace.",0],
+ ["2022","Diploma of Leadership and Management","Australian Pacific College (BSB50420): business risk, customer service, recruitment.",0],
+ ["2023","Diploma of Project Management","Australian Pacific College (BSB50820): scope, schedule, cost, quality, risk and integration.",0],
+ ["2023 – now","Business Support Assistant · ContaBeauty","Tax slips (ISS, DAS, FGTS), small-business registration, debt analysis and clients' monthly tax obligations.",1],
+ ["2024 – now","Systems Analysis and Development","Associate degree at Centro Universitário FIAM-FAAM.",1],
+ ["2025","First AI products","JARVIS and PayKeep, built from scratch and integrated with each other.",0],
+ ["2026","From projects to products","CSR Athlete Hub, Accounting Assistant, Treineiros, SmartMachine, Banks and the Pati MundoPet website.",1]]};
+
+const SK={pt:[
+ ["Gestão de produtos de IA","Arquitetura de sistemas de IA","Engenharia de prompts","Integração de LLMs: Gemini, Groq, Cerebras, Mistral, Anthropic, OpenAI","Multi-tenant e white-label","Git & GitHub"],
+ ["TypeScript","JavaScript","React","Next.js","Node.js / Express","PostgreSQL","Prisma","Drizzle","Firebase","Supabase","Electron","Three.js","Docker","Render","GitHub Pages","Stripe"],
+ ["Rotinas fiscais: ISS, DAS, FGTS, MEI","Cobrança e análise de dívidas","Planilhas financeiras","Atendimento ao cliente","Gestão de projetos: escopo, custo, risco","Português nativo","Inglês avançado (conversação)","Italiano básico"]],
+en:[
+ ["AI product management","AI systems architecture","Prompt engineering","LLM integration: Gemini, Groq, Cerebras, Mistral, Anthropic, OpenAI","Multi-tenant and white-label","Git & GitHub"],
+ ["TypeScript","JavaScript","React","Next.js","Node.js / Express","PostgreSQL","Prisma","Drizzle","Firebase","Supabase","Electron","Three.js","Docker","Render","GitHub Pages","Stripe"],
+ ["Brazilian tax routines: ISS, DAS, FGTS, MEI","Collections and debt analysis","Financial spreadsheets","Customer service","Project management: scope, cost, risk","Portuguese, native","English, advanced (spoken)","Italian, basic"]]};
+
+const CERT={pt:[["Diploma em Gestão de Projetos","BSB50820 · Australian Pacific College, Sydney · abr/2023 · certificado nº 148435"],["Diploma em Liderança e Gestão","BSB50420 · Australian Pacific College, Sydney · abr/2022 · certificado nº 141684"]],
+en:[["Diploma of Project Management","BSB50820 · Australian Pacific College, Sydney · Apr 2023 · certificate no. 148435"],["Diploma of Leadership and Management","BSB50420 · Australian Pacific College, Sydney · Apr 2022 · certificate no. 141684"]]};
+
+let L="pt";
+const $=s=>document.querySelector(s);
+
+function card(p){
+ const t=T[L],c=p[L];
+ const tag=p.k==="pub"?`<span class="tag pub">${t.pub}</span>`:p.k==="client"?`<span class="tag k">${t.client}</span><span class="tag pub">${t.pub}</span>`:p.k==="personal"?`<span class="tag k">${t.personal}</span>`:`<span class="tag">${t.priv}</span>`;
+ let acts="";
+ if(p.live)acts+=`<a href="${p.live}" target="_blank" rel="noopener">${t.live} ↗</a>`;
+ if(p.gh)acts+=`<a href="${p.gh}" target="_blank" rel="noopener">${t.code} ↗</a>`;
+ if(p.k==="priv")acts+=`<em>${t.privN}</em>`;
+ const body=`<div class="top">${tag}<span class="yr">${p.y}</span></div><h3>${p.n}</h3><p class="one">${c.o}</p><ul>${c.b.map(x=>`<li>${x}</li>`).join("")}</ul><div class="stack">${p.s.map(x=>`<span>${x}</span>`).join("")}</div>${acts?`<div class="acts">${acts}</div>`:""}`;
+ if(p.id==="universo")return `<article class="card uni" id="p-${p.id}"><div class="art"><svg id="uniart" aria-hidden="true"></svg></div><div class="body">${body}</div></article>`;
+ return `<article class="card" id="p-${p.id}">${body}</article>`;
+}
+
+function uniArt(){
+ const s=$("#uniart");if(!s)return;
+ const W=s.clientWidth||400,H=s.clientHeight||260;let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+ const pts=[];for(let i=0;i<46;i++){const a=rnd()*6.283,d=Math.sqrt(rnd());pts.push([W/2+Math.cos(a)*d*W*.44,H/2+Math.sin(a)*d*H*.42,rnd()<.15])}
+ let e="";for(let i=0;i<pts.length;i++){const near=pts.map((q,j)=>[Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]),j]).sort((a,b)=>a[0]-b[0]).slice(1,3);for(const[,j]of near)if(j>i)e+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}"/>`}
+ s.innerHTML=`<g stroke="rgba(217,198,165,.28)" stroke-width="1">${e}</g>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]?4.5:2.2}" fill="${p[2]?"#ff6b4a":"#d9c6a5"}" opacity="${p[2]?1:.75}"/>`).join("");
+}
+
+function render(){
+ const t=T[L];
+ document.documentElement.lang=L==="pt"?"pt-BR":"en";
+ document.querySelectorAll("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(v)el.textContent=v});
+ $("#facts").innerHTML=`<span><strong>${P.length}</strong>${t.fProd}</span><span><strong>4</strong>${t.fAus}</span><span><strong>3</strong>${t.fLang}</span>`;
+ $("#grid").innerHTML=P.map(card).join("");
+ $("#tl").innerHTML=TL[L].map(x=>`<li class="${x[3]?"now":""}"><span class="d">${x[0]}</span><div><h3>${x[1]}</h3><p>${x[2]}</p></div></li>`).join("");
+ $("#sk").innerHTML=SK[L].map((g,i)=>`<div><h3>${t.skT[i]}</h3><ul>${g.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+ $("#certs").innerHTML=CERT[L].map(x=>`<div class="cert"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("");
+ $("#net").setAttribute("aria-label",t.net);
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)));
+ uniArt();
+}
+
+function setLang(l){L=l;try{localStorage.setItem("vm-lang",l)}catch(e){}render()}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
+try{const s=localStorage.getItem("vm-lang");if(s==="en"||s==="pt")L=s;else if(!(navigator.language||"").toLowerCase().startsWith("pt"))L="en"}catch(e){}
+render();
+
+$("#copy-mail").addEventListener("click",async()=>{const v=$("#mailv"),o="vsampaiomassareto1@gmail.com";try{await navigator.clipboard.writeText(o);v.textContent=T[L].copied;setTimeout(()=>v.textContent=o,1600)}catch(e){location.href="mailto:"+o}});
+
+/* constellation */
+const cv=$("#net"),ctx=cv.getContext("2d");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,nodes=[],hub=null,hover=-1,mx=-1e3,my=-1e3,t0=performance.now(),run=true,stars=[];
+function layout(){
+ const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const wide=W>=1100;const x0=wide?Math.max(W*.5,700):24,x1=W-(wide?80:24),y0=wide?70:30,y1=H-(wide?90:40);
+ const cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;
+ hub={x:cx,y:cy};
+ nodes=P.map((p,i)=>{const a=-Math.PI/2+i*2*Math.PI/P.length+.18,k=i%2?.62:.95;return{p,bx:cx+Math.cos(a)*rx*k,by:cy+Math.sin(a)*ry*k,ph:i*1.7,x:0,y:0}});
+ let r=11;const rnd=()=>(r=r*16807%2147483647)/2147483647;stars=[];for(let i=0;i<Math.round(W*H/5200);i++)stars.push([rnd()*W,rnd()*H,rnd()*1.2+.3,rnd()*6.28]);
+}
+function draw(now){
+ const t=(now-t0)/1000,m=reduce?0:1;
+ ctx.clearRect(0,0,W,H);
+ for(const s of stars){ctx.globalAlpha=.25+.25*Math.sin(t*.8*m+s[3]);ctx.fillStyle="#ece8e1";ctx.fillRect(s[0],s[1],s[2],s[2])}
+ ctx.globalAlpha=1;
+ const px=(mx>-1e3?(mx-W/2)/W:0)*14*m,py=(my>-1e3?(my-H/2)/H:0)*10*m;
+ for(const n of nodes){n.x=n.bx+Math.sin(t*.35+n.ph)*7*m+px;n.y=n.by+Math.cos(t*.3+n.ph)*6*m+py}
+ const hx=hub.x+px*.5,hy=hub.y+py*.5;
+ nodes.forEach((n,i)=>{ctx.strokeStyle=i===hover?"rgba(255,107,74,.7)":"rgba(236,232,225,.10)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(hx,hy);ctx.lineTo(n.x,n.y);ctx.stroke()});
+ const byId=Object.fromEntries(nodes.map(n=>[n.p.id,n]));
+ for(const[a,b]of LINKS){const A=byId[a],B=byId[b];ctx.strokeStyle="rgba(255,107,74,.55)";ctx.setLineDash([4,5]);ctx.lineDashOffset=-t*12*m;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();ctx.setLineDash([])}
+ const g=ctx.createRadialGradient(hx,hy,0,hx,hy,46);g.addColorStop(0,"rgba(255,107,74,.35)");g.addColorStop(1,"rgba(255,107,74,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(hx,hy,46,0,7);ctx.fill();
+ ctx.fillStyle="#ff6b4a";ctx.beginPath();ctx.arc(hx,hy,8+Math.sin(t*2)*1.2*m,0,7);ctx.fill();
+ ctx.font="600 14px 'Space Grotesk',sans-serif";ctx.textAlign="center";ctx.fillStyle="#ece8e1";ctx.fillText("VM",hx,hy-18);
+ nodes.forEach((n,i)=>{const on=i===hover,r=on?9:n.p.k==="priv"?5:6;
+  if(on){ctx.fillStyle="rgba(255,107,74,.22)";ctx.beginPath();ctx.arc(n.x,n.y,20,0,7);ctx.fill()}
+  ctx.fillStyle=on?"#ff6b4a":n.p.id==="universo"?"#d9c6a5":"#ece8e1";ctx.beginPath();ctx.arc(n.x,n.y,r,0,7);ctx.fill();
+  ctx.font=(on?"600 ":"500 ")+"14px Inter,sans-serif";const tw=ctx.measureText(n.p.n).width;
+  let lx=Math.max(tw/2+8,Math.min(W-tw/2-8,n.x)),ly=n.y+(n.y<hy?-16:26);
+  ctx.lineWidth=4;ctx.strokeStyle="#0e110f";ctx.strokeText(n.p.n,lx,ly);ctx.fillStyle=on?"#ff6b4a":"#cfc9bf";ctx.fillText(n.p.n,lx,ly)});
+ if(run&&!reduce)requestAnimationFrame(draw);
+}
+function pick(e){const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;let h=-1,d=28;nodes.forEach((n,i)=>{const q=Math.hypot(n.x-mx,n.y-my);if(q<d){d=q;h=i}});hover=h;cv.style.cursor=h>=0?"pointer":"default";if(reduce)draw(performance.now())}
+cv.addEventListener("pointermove",pick);
+cv.addEventListener("pointerleave",()=>{hover=-1;mx=my=-1e3;if(reduce)draw(performance.now())});
+cv.addEventListener("click",e=>{pick(e);if(hover<0)return;const el=document.getElementById("p-"+nodes[hover].p.id);if(!el)return;el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});el.classList.add("lit");setTimeout(()=>el.classList.remove("lit"),1800)});
+const ro=new ResizeObserver(()=>{layout();uniArt();if(reduce||!run)draw(performance.now())});ro.observe(cv);
+const io=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;if(!reduce)requestAnimationFrame(draw)}run=v});io.observe(cv);
+layout();requestAnimationFrame(draw);
+document.fonts&&document.fonts.ready.then(()=>{if(reduce)draw(performance.now())});
+}
+</script>
+</body>
+</html>
